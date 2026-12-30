@@ -15,7 +15,7 @@ For Gaia-14 (source 2421123474787861120), the archive value with jitter is 30.93
 
 ## Prior work and what this check adds
 
-Ricardo Pinho identified the K2A0 statistic with jitter as a sum in his LDS 690 A analysis (https://doi.org/10.5281/zenodo.24962371). River Tamoor Baig examined both fields across 1,088 K2A0 solutions and reported a correlation of about 0.951 between the field with jitter and the number of good along-scan observations (https://doi.org/10.5281/zenodo.25633718). See Pinho’s `gaia_dr4_wave6/REFEREE_W6.md` and Baig’s v1.5.2 `manuscript_ojap_tic34040424/TIC34040424_OJAp_Preview.pdf`, page 2. The correlation alone does not establish the normalization.
+Ricardo Pinho identified the K2A0 statistic with jitter as a sum in his LDS 690 A analysis (https://doi.org/10.5281/zenodo.24962371). River Tamoor Baig examined both fields across 1,088 K2A0 solutions and reported a correlation of about 0.951 between the field with jitter and the number of good along-scan observations (https://doi.org/10.5281/zenodo.25633718). See Pinho’s `gaia_dr4_wave6/REFEREE_W6.md` and Baig’s v1.5.2 `manuscript_ojap_tic34040424/TIC34040424_OJAp_Preview.pdf`, page 2. As Baig also noted, the correlation alone does not establish the normalization.
 
 Here I compare both fields across four model families using derived transit residuals and cross-check the sum with jitter using the BIC from the same fit. The sample does not establish that any published scientific conclusion changes. Examples of studies applying a common threshold across model families would help test that question.
 
@@ -31,7 +31,7 @@ The two archived fields agree with the corresponding sums in all 1,088 K2A0 solu
 
 The last 37 are supplementary solutions. Agreement is conditional on the reconstructed selections. It does not uniquely identify the unpublished masks. For the last source the initial filter selected 391 CCD measurements instead of 372. The revised selection used 372 measurements in 47 transits.
 
-Across the same 1,088 rows, the Pearson correlation of the archived field with jitter with the good along-scan CCD count is **+0.950599**. After dividing that field by the nominal degrees of freedom, it is **−0.291503**. This changes a descriptive statistic. The divisor itself can induce a trend. The sign change does not establish a physical effect or invalidate a scientific conclusion.
+Across the same 1,088 rows, the Pearson correlation of the archived field with jitter with the good along-scan CCD count is **+0.950599**. After dividing that field by the number of retained transits minus 20 (`n − 20`), the correlation is **−0.291503**. With jitter fitted, the sum is often close to the number of retained transits (`n`) in this sample. In those cases, the ratio is close to `n/(n − 20)`, which decreases as `n` increases. The divisor itself can therefore induce a downward trend. The sign change does not establish a physical effect or invalidate a scientific conclusion.
 
 `k2a0.csv.gz` is a compressed CSV with 88,836 transit rows. Source IDs and transit IDs are strings. Each row repeats the source's mask category, published good CCD count, jitter in mas, BIC and archived fields. The remaining columns identify the transit, its CCD count, estimated uncertainty and residual in mas. Residuals are derived from the published orbital parameters projected onto the scan direction, including perspective where applicable. The check uses errors before any TUWE rescaling.
 
