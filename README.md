@@ -2,6 +2,8 @@
 
 Independent analysis · Main audit closed on 29 December 2026 · KeplerAudit
 
+Archived on Zenodo as version 0.3.1: [doi:10.5281/zenodo.25876911](https://doi.org/10.5281/zenodo.25876911). The deposit contains the technical note and the six files of [revision 760c674](https://github.com/jruizp89/gaia-dr4-chi2/tree/760c6740ffac97158c3320936f4a0a3b976df9e8).
+
 Run `python check.py` for the original 33-source comparison and `python census.py` for all 1,088 K2A0 solutions. Both checks use Python 3.9 or later, work offline and require only the standard library. They start from reconstructed transit residuals. Neither refits orbits or reproduces the initial extraction from raw CCD data.
 
 For Gaia-14 (source 2421123474787861120), the archive value with jitter is 30.931778. Summing the squared normalized residuals gives 30.932095. With 46 transits and 20 fitted parameters, the nominal reduced value is 1.189696. The independent algebraic check using the same observations and BIC gives a sum of 30.931780.
@@ -59,6 +61,12 @@ This is a fixed, stratified sample with public observation masks, including cont
 The original 33 and the full two-orbit census cover 1,111 distinct sources after accounting for ten shared sources. The full audit grouped 732,943 CCD measurements into 88,836 transits for K2A0. The supplementary 37 depend on reconstructed selections. For K2A0, divide the stored sums by the number of accepted transits minus 20 to obtain the nominal reduced statistic. The 23 single-orbit controls already include the division.
 
 The change in correlation is descriptive. In the separate impact analysis, the same 730 sources passed the [strict selection](https://arxiv.org/html/2612.02820v1), and the [Canli analysis](https://doi.org/10.5281/zenodo.25579030) retained the tested groups and all 4,000 permutation results. Those downstream tests are outside the two scripts here. We have not demonstrated a change in planetary classification or a physical conclusion. These results have not been endorsed by ESA.
+
+## Citation and licences
+
+Cite the archived note: Ruiz Pallarés, Jaime (2027). *What the Gaia DR4 K2A0 chi-square fields contain*. Version 0.3.1. Zenodo. https://doi.org/10.5281/zenodo.25876911
+
+Licences differ by file, as in the deposit. Text is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and code under the MIT License. The three data files adapt ESA Gaia data and are under [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/). See [LICENSE.md](LICENSE.md).
 
 ## Sources
 
